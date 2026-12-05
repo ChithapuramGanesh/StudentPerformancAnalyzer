@@ -1,62 +1,113 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Student Performance Predictor</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', path='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
 </head>
 
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <h1>Student Performance Predictor</h1>
+        <div class="header">
+            <div class="logo">SP</div>
+            <h1>Student Performance Predictor</h1>
+            <p>Analyze your academic details and predict your performance.</p>
+        </div>
 
-    <p>Enter your academic details below.</p>
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
 
-    {% if error %}
-        <div class="error">{{ error }}</div>
-    {% endif %}
+        <form action="/predict" method="post">
 
-    <form action="/predict" method="post">
+            <div class="form-group">
+                <label for="hours_studied">Hours Studied</label>
+                <input
+                    type="number"
+                    id="hours_studied"
+                    name="hours_studied"
+                    min="0"
+                    step="any"
+                    placeholder="Enter hours studied"
+                    required
+                >
+            </div>
 
-        <label>Hours Studied</label>
-        <input type="number"
-               name="hours_studied"
-               min="0" step="any" required>
+            <div class="form-group">
+                <label for="previous_scores">Previous Scores</label>
+                <input
+                    type="number"
+                    id="previous_scores"
+                    name="previous_scores"
+                    min="0"
+                    max="100"
+                    step="any"
+                    placeholder="Enter previous scores (0-100)"
+                    required
+                >
+            </div>
 
-        <label>Previous Scores</label>
-        <input type="number"
-               name="previous_scores"
-               min="0" max="100"
-               step="any" required>
+            <div class="form-group">
+                <label for="extracurricular_activities">
+                    Extracurricular Activities
+                </label>
 
-        <label>Extracurricular Activities</label>
-        <select name="extracurricular_activities" required>
-            <option value="Yes">Yes</option>
-            <option value="No">No</option>
-        </select>
+                <select
+                    id="extracurricular_activities"
+                    name="extracurricular_activities"
+                    required
+                >
+                    <option value="" disabled selected>Select an option</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
 
-        <label>Sleep Hours</label>
-        <input type="number"
-               name="sleep_hours"
-               min="0" max="24"
-               step="any" required>
+            <div class="form-group">
+                <label for="sleep_hours">Sleep Hours</label>
+                <input
+                    type="number"
+                    id="sleep_hours"
+                    name="sleep_hours"
+                    min="0"
+                    max="24"
+                    step="any"
+                    placeholder="Enter daily sleep hours"
+                    required
+                >
+            </div>
 
-        <label>Sample Question Papers Practiced</label>
-        <input type="number"
-               name="sample_question_papers_practiced"
-               min="0" required>
+            <div class="form-group">
+                <label for="sample_question_papers_practiced">
+                    Sample Question Papers Practiced
+                </label>
 
-        <button type="submit">
-            Predict Performance
-        </button>
+                <input
+                    type="number"
+                    id="sample_question_papers_practiced"
+                    name="sample_question_papers_practiced"
+                    min="0"
+                    step="1"
+                    placeholder="Enter number of papers practiced"
+                    required
+                >
+            </div>
 
-    </form>
+            <button type="submit">Predict Performance</button>
 
-</div>
+        </form>
+
+        <div class="footer">
+            Student Performance Analysis System
+        </div>
+
+    </div>
 
 </body>
 </html>
