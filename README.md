@@ -8,7 +8,8 @@ Basic Linear Regression App for Practice
 4.[GIT CLI](https://cli.github.com/)
 
 create a new environment
-```python3 -m venv env 
+```
+python3 -m venv env 
 ```
 
 activate environment

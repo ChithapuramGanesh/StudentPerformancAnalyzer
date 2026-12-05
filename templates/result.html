@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', path='style.css') }}">
+</head>
+
+<body>
+
+<div class="container result">
+
+    <h1>Prediction Result</h1>
+
+    <p>Your predicted Performance Index is:</p>
+
+    <div class="score">
+        {{ prediction }}
+    </div>
+
+    <p>Prediction generated successfully.</p>
+
+    <a href="/">Predict Again</a>
+
+</div>
+
+</body>
+</html>

@@ -1,5 +1,8 @@
-django
+fastapi
+uvicorn
 scikit-learn
 pandas
-matplotlib
 numpy
+joblib
+jinja2
+python-multipart
