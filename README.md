@@ -7,13 +7,21 @@ Basic Linear Regression App for Practice
 3.[Heroku Account](https://heroku.com)
 4.[GIT CLI](https://cli.github.com/)
 
-create a new environment
+###create a new environment
 ```
 python3 -m venv env 
 ```
 
-activate environment
+###activate environment
 
 ```
 env\Scripts\activate
+```
+###Install Requirements using
+```
+pip install requirements.txt
+```
+###Run Application by using
+```
+ uvicorn main:app --reload
 ```
